@@ -6,6 +6,7 @@ export const SITE_HOMEPAGE_TITLE = 'Di Sản Bù Đăng | Bảo tàng số xã B
 export const SITE_DESCRIPTION = 'Bảo tàng số di sản văn hóa, lịch sử và thiên nhiên Thành Phố Đồng Nai. 16 di sản số hóa, audio guide thuyết minh, bản đồ tương tác và góc học tập.'
 export const SITE_URL = 'https://disanbudang.com'
 export const DEFAULT_IMAGE = '/ogdisanbudang.png'
+export const XK_STUDY_URL = 'https://xkstudy.pages.dev/'
 
 interface MuseumSeoInput {
   title?: string
@@ -253,6 +254,19 @@ export function useMuseumSeo(input: MuseumSeoInput = {}) {
               '@id': `${SITE_URL}/#organization`,
             },
             inLanguage: 'vi',
+          },
+          {
+            '@type': 'WebApplication',
+            '@id': `${XK_STUDY_URL}#webapp`,
+            name: 'XK Study',
+            url: XK_STUDY_URL,
+            applicationCategory: 'EducationalApplication',
+            operatingSystem: 'Web',
+            inLanguage: 'vi',
+            description: 'Nền tảng tạo đề Word/PDF, trộn mã đề, tổ chức phòng thi trực tuyến đa môn học và ôn luyện tiếng Anh có chấm điểm, miễn phí cho học sinh.',
+            creator: {
+              '@id': `${SITE_URL}/#author`,
+            },
           },
         ],
       }),

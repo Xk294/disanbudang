@@ -330,6 +330,37 @@
 
 
       </div>
+
+      <div class="bento-card group relative overflow-hidden mt-4 rounded-3xl border border-gold-500/25 bg-gradient-to-r from-charcoal-950 via-charcoal-900 to-gold-950/30 p-5 sm:p-6 transition-all duration-300 hover:border-gold-500/50 focus-within:ring-2 focus-within:ring-gold-500/60">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-400 shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <Icon name="mdi:school-outline" class="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div class="space-y-1">
+              <span class="text-gold-400 text-3xs font-bold uppercase tracking-widest block">Cùng tác giả · Nền tảng hỗ trợ học tập</span>
+              <h3 class="font-heading font-bold text-ivory text-base sm:text-lg leading-snug group-hover:text-gold-300 transition-colors">
+                <a
+                  :href="XK_STUDY_URL"
+                  target="_blank"
+                  rel="noopener"
+                  class="before:absolute before:inset-0 focus-visible:outline-none"
+                >
+                  Tạo đề Word/PDF &amp; thi online đa môn tại XK Study
+                </a>
+              </h3>
+              <p class="text-charcoal-400 text-xs sm:text-sm leading-relaxed max-w-3xl">
+                Dự án giáo dục miễn phí cùng tác giả giúp giáo viên up đề Word/PDF, trộn mã đề, tổ chức phòng thi trực tuyến và học sinh ôn luyện tiếng Anh THPT, TOEIC, IELTS có chấm điểm tự động.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gold-500/15 border border-gold-500/35 text-gold-300 group-hover:bg-gold-500 group-hover:text-charcoal-950 text-xs font-bold uppercase tracking-wider shrink-0 self-start sm:self-center transition-all duration-300">
+            Mở XK Study
+            <Icon name="mdi:arrow-top-right" class="w-4 h-4" aria-hidden="true" />
+          </span>
+        </div>
+        <div class="bento-gold-shimmer" />
+      </div>
     </section>
 
     <!-- ================================================== -->
@@ -2004,7 +2035,7 @@
 </template>
 
 <script setup lang="ts">
-import { useStudySeo } from '~/composables/useMuseumSeo'
+import { useStudySeo, XK_STUDY_URL } from '~/composables/useMuseumSeo'
 import { useSwal } from '~/composables/useSwal'
 import { useQuizStore } from '~/stores/quiz'
 import { useHeritageStore } from '~/stores/heritage'

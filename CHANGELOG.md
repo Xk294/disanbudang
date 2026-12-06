@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `docs/biz/` business backbone (`docs/biz/overview.md`): consolidates brand identity, USP, and the Invest/Tourism monetization model previously scattered across `feat/invest.md`/`feat/tourism.md` with no single anchor doc, per `RULE-docs` §A2 (mandatory business backbone for any project with a business dimension).
 - Auth: Support multiple admin accounts (`nguyenxuankiet294@gmail.com`, `vuthanhtnk32@gmail.com`) across backend token verification, runtime config, and client-side guards.
+- SEO & Ecosystem: Link companion learning platform XK Study (`https://xkstudy.pages.dev/`) from `/study/`, global footer, and `/about/` author block with `WebApplication` and `AboutPage.relatedLink` JSON-LD tied to author entity.
 
 ### Fixed
 

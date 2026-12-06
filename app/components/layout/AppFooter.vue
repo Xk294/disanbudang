@@ -37,7 +37,18 @@
           <h5 class="eyebrow text-gold-300 text-xs">{{ col.title }}</h5>
           <ul class="space-y-3">
             <li v-for="link in col.links" :key="link.to">
+              <a
+                v-if="link.external"
+                :href="link.to"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 text-sm text-ivory/75 hover:text-gold-300 transition-colors duration-200 link-underline"
+              >
+                <span>{{ link.label }}</span>
+                <Icon name="mdi:open-in-new" class="w-3.5 h-3.5 opacity-60 shrink-0" aria-hidden="true" />
+              </a>
               <NuxtLink
+                v-else
                 :to="link.to"
                 class="text-sm text-ivory/75 hover:text-white transition-colors duration-200 link-underline"
               >
@@ -98,6 +109,19 @@
 </template>
 
 <script setup lang="ts">
+import { XK_STUDY_URL } from '~/composables/useMuseumSeo'
+
+interface FooterLink {
+  to: string
+  label: string
+  external?: boolean
+}
+
+interface FooterColumn {
+  title: string
+  links: FooterLink[]
+}
+
 const currentYear = new Date().getFullYear()
 const visitCount = useSiteVisitCount()
 const formattedVisitCount = computed(() => {
@@ -105,7 +129,7 @@ const formattedVisitCount = computed(() => {
   return visitCount.value.toLocaleString('vi-VN')
 })
 
-const footerLinks = [
+const footerLinks: FooterColumn[] = [
   {
     title: 'Khám Phá & Học Tập',
     links: [
@@ -114,6 +138,7 @@ const footerLinks = [
       { to: '/study', label: 'Cổng Học Tập Số' },
       { to: '/explore/virtual-tour', label: 'Tour Ảo 360°' },
       { to: '/study?tab=quiz', label: 'Trắc Nghiệm Di Sản' },
+      { to: XK_STUDY_URL, label: 'XK Study — Thi Online Đa Môn', external: true },
     ],
   },
   {

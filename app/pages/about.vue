@@ -533,6 +533,16 @@
                   <Icon name="mdi:email-outline" class="w-4 h-4 text-gold-400" />
                   <span>nguyenxuankiet294@gmail.com</span>
                 </a>
+                <a
+                  :href="XK_STUDY_URL"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/40 bg-gold-500/10 hover:bg-gold-500/20 text-gold-300 hover:text-ivory text-xs font-semibold transition-all duration-200 shadow-sm group"
+                >
+                  <Icon name="mdi:school-outline" class="w-4 h-4 text-gold-400 group-hover:scale-110 transition-transform" />
+                  <span>Dự án học tập: XK Study</span>
+                  <Icon name="mdi:arrow-top-right" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
+                </a>
               </div>
             </div>
           </div>
@@ -626,6 +636,7 @@
 </template>
 
 <script setup lang="ts">
+import { XK_STUDY_URL } from '~/composables/useMuseumSeo'
 import { useHeritageStore } from '~/stores/heritage'
 
 definePageMeta({ layout: 'default' })
@@ -644,6 +655,7 @@ useHead({
         '@type': 'AboutPage',
         name: 'Giới Thiệu Dự Án Di Sản Bù Đăng · Thành Phố Đồng Nai',
         url: 'https://disanbudang.com/about/',
+        relatedLink: [XK_STUDY_URL],
         about: { '@id': 'https://disanbudang.com/#organization' },
         mainEntity: {
           '@type': 'Person',
