@@ -495,10 +495,16 @@
               <p class="text-charcoal-400 text-base mb-1">Tác giả đề tài & Phát triển trang web</p>
               <p class="text-gold-400/60 text-sm italic mb-6">Thành Phố Đồng Nai, Việt Nam · 2025</p>
 
-              <p class="text-charcoal-300 text-base leading-relaxed mb-6">
+              <p class="text-charcoal-300 text-base leading-relaxed mb-4">
                 Đề tài nghiên cứu khoa học học sinh — được thực hiện qua <strong class="text-ivory">7 tháng khảo sát thực địa</strong>,
                 gặp gỡ già làng, nghệ nhân S'tiêng khắp vùng đất Bù Đăng để thu thập tư liệu
                 lịch sử, âm thanh và hình ảnh nguyên bản nhất.
+              </p>
+
+              <p class="text-charcoal-400 text-sm leading-relaxed mb-6">
+                Bên cạnh bảo tàng số <strong class="text-ivory">Di Sản Bù Đăng</strong> phục vụ giáo dục địa phương, tác giả còn phát triển nền tảng giáo dục miễn phí
+                <a :href="XK_STUDY_URL" target="_blank" rel="noopener" class="text-gold-300 hover:text-gold-200 underline underline-offset-4 font-medium">XK Study (xkstudy.com)</a>
+                hỗ trợ giáo viên tạo đề Word/PDF, trộn mã đề, tổ chức phòng thi trực tuyến đa môn và giúp học sinh ôn luyện tiếng Anh có chấm điểm tự động.
               </p>
 
               <!-- Tag chips -->
@@ -657,6 +663,12 @@ useHead({
         url: 'https://disanbudang.com/about/',
         relatedLink: [XK_STUDY_URL],
         about: { '@id': 'https://disanbudang.com/#organization' },
+        mentions: {
+          '@type': 'WebApplication',
+          '@id': `${XK_STUDY_URL}#webapp`,
+          name: 'XK Study',
+          url: XK_STUDY_URL,
+        },
         mainEntity: {
           '@type': 'Person',
           '@id': 'https://disanbudang.com/#author',

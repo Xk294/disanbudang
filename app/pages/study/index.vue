@@ -338,7 +338,10 @@
               <Icon name="mdi:school-outline" class="w-6 h-6" aria-hidden="true" />
             </div>
             <div class="space-y-1">
-              <span class="text-gold-400 text-3xs font-bold uppercase tracking-widest block">Cùng tác giả · Nền tảng hỗ trợ học tập</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-gold-400 text-3xs font-bold uppercase tracking-widest">Cùng tác giả · Nền tảng hỗ trợ học tập</span>
+                <span class="text-3xs font-mono font-semibold text-gold-300 bg-gold-500/10 border border-gold-500/25 px-2 py-0.5 rounded-full">xkstudy.com</span>
+              </div>
               <h3 class="font-heading font-bold text-ivory text-base sm:text-lg leading-snug group-hover:text-gold-300 transition-colors">
                 <a
                   :href="XK_STUDY_URL"
@@ -346,11 +349,11 @@
                   rel="noopener"
                   class="before:absolute before:inset-0 focus-visible:outline-none"
                 >
-                  Tạo đề Word/PDF &amp; thi online đa môn tại XK Study
+                  Tạo đề Word/PDF, trộn mã đề &amp; thi online đa môn tại XK Study
                 </a>
               </h3>
               <p class="text-charcoal-400 text-xs sm:text-sm leading-relaxed max-w-3xl">
-                Dự án giáo dục miễn phí cùng tác giả giúp giáo viên up đề Word/PDF, trộn mã đề, tổ chức phòng thi trực tuyến và học sinh ôn luyện tiếng Anh THPT, TOEIC, IELTS có chấm điểm tự động.
+                Hệ sinh thái giáo dục miễn phí cùng tác giả tại xkstudy.com: kết hợp học liệu Di Sản Bù Đăng để giáo viên tạo đề Word/PDF, trộn mã đề, mở phòng thi trực tuyến và học sinh ôn luyện tiếng Anh THPT, TOEIC, IELTS có chấm điểm tự động.
               </p>
             </div>
           </div>

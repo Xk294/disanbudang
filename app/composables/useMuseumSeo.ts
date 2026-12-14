@@ -6,7 +6,7 @@ export const SITE_HOMEPAGE_TITLE = 'Di Sản Bù Đăng | Bảo tàng số xã B
 export const SITE_DESCRIPTION = 'Bảo tàng số di sản văn hóa, lịch sử và thiên nhiên Thành Phố Đồng Nai. 16 di sản số hóa, audio guide thuyết minh, bản đồ tương tác và góc học tập.'
 export const SITE_URL = 'https://disanbudang.com'
 export const DEFAULT_IMAGE = '/ogdisanbudang.png'
-export const XK_STUDY_URL = 'https://xkstudy.pages.dev/'
+export const XK_STUDY_URL = 'https://xkstudy.com/'
 
 interface MuseumSeoInput {
   title?: string
@@ -191,6 +191,10 @@ export function useMuseumSeo(input: MuseumSeoInput = {}) {
             },
             description: SITE_DESCRIPTION,
             foundingDate: '2025',
+            sameAs: [
+              'https://www.facebook.com/ngxkiet',
+              XK_STUDY_URL,
+            ],
             founder: {
               '@type': 'Person',
               '@id': `${SITE_URL}/#author`,
@@ -253,18 +257,35 @@ export function useMuseumSeo(input: MuseumSeoInput = {}) {
             about: {
               '@id': `${SITE_URL}/#organization`,
             },
+            relatedLink: [XK_STUDY_URL],
             inLanguage: 'vi',
           },
           {
             '@type': 'WebApplication',
             '@id': `${XK_STUDY_URL}#webapp`,
             name: 'XK Study',
+            alternateName: ['XK Study', 'xkstudy', 'xkstudy.com'],
             url: XK_STUDY_URL,
             applicationCategory: 'EducationalApplication',
             operatingSystem: 'Web',
             inLanguage: 'vi',
+            isAccessibleForFree: true,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'VND',
+            },
             description: 'Nền tảng tạo đề Word/PDF, trộn mã đề, tổ chức phòng thi trực tuyến đa môn học và ôn luyện tiếng Anh có chấm điểm, miễn phí cho học sinh.',
+            featureList: [
+              'Tạo đề thi từ file Word/PDF',
+              'Trộn mã đề tự động',
+              'Tổ chức phòng thi trực tuyến đa môn',
+              'Ôn luyện tiếng Anh THPT, TOEIC, IELTS có chấm điểm tự động',
+            ],
             creator: {
+              '@id': `${SITE_URL}/#author`,
+            },
+            publisher: {
               '@id': `${SITE_URL}/#author`,
             },
           },
@@ -511,6 +532,33 @@ export function useStudySeo() {
     description: 'Kho tư liệu giáo dục số, 10 bài học tương tác, tài liệu giảng dạy và bộ trắc nghiệm lịch sử văn hóa Bù Đăng.',
     path: '/study',
     type: 'website',
+  })
+
+  useHead({
+    script: [
+      {
+        type: 'application/ld+json',
+        key: 'study-ecosystem-jsonld',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': ['CollectionPage', 'LearningResource'],
+          name: 'Cổng Học Tập Di Sản Số | Di Sản Bù Đăng',
+          url: `${SITE_URL}/study/`,
+          inLanguage: 'vi',
+          isAccessibleForFree: true,
+          educationalLevel: ['Trung học cơ sở', 'Trung học phổ thông'],
+          provider: { '@id': `${SITE_URL}/#organization` },
+          author: { '@id': `${SITE_URL}/#author` },
+          relatedLink: [XK_STUDY_URL],
+          mentions: {
+            '@type': 'WebApplication',
+            '@id': `${XK_STUDY_URL}#webapp`,
+            name: 'XK Study',
+            url: XK_STUDY_URL,
+          },
+        }),
+      },
+    ],
   })
 }
 

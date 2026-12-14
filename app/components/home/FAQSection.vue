@@ -36,7 +36,17 @@
               :style="{ maxHeight: openIndex === index ? '2000px' : '0px' }"
             >
               <div class="px-6 py-5 pt-4 text-charcoal-200 text-sm leading-relaxed border-t border-charcoal-800/40 bg-charcoal-900/10">
-                {{ faq.answer }}
+                <p>{{ faq.answer }}</p>
+                <a
+                  v-if="faq.link"
+                  :href="faq.link.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-gold-300 hover:text-gold-200 hover:underline transition-colors"
+                >
+                  <span>{{ faq.link.label }}</span>
+                  <Icon name="mdi:arrow-top-right" class="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
@@ -47,16 +57,25 @@
 </template>
 
 <script setup lang="ts">
+import { XK_STUDY_URL } from '~/composables/useMuseumSeo'
+
+interface FaqItem {
+  question: string
+  answer: string
+  link?: { url: string; label: string }
+}
+
 const openIndex = ref<number | null>(null)
 
-const faqs = [
+const faqs: FaqItem[] = [
   {
     question: "Làm sao nghe audio thuyết minh hoặc xem ảnh 360° trên trang này?",
     answer: "Vào trang chi tiết của bất kỳ di sản nào (mục Khám Phá), bạn sẽ thấy nút Phát Audio ngay đầu trang. Ảnh 360° có trong phần Virtual Tour — nhấn nút 'Tour 360°' để trải nghiệm toàn cảnh. Audio chạy ngay trên trình duyệt, không cần tải ứng dụng."
   },
   {
     question: "Giáo viên có thể dùng học liệu này trong lớp như thế nào?",
-    answer: "Toàn bộ nội dung trên Di Sản Bù Đăng miễn phí và có thể dùng trong tiết giáo dục địa phương. Mục Học Tập có 30 câu hỏi trắc nghiệm phân theo chủ đề, 24 flashcard thuật ngữ S'tiêng và tài liệu học sinh có thể tải về. Giáo viên có thể chiếu bản đồ tương tác trực tiếp trong lớp."
+    answer: "Toàn bộ nội dung trên Di Sản Bù Đăng miễn phí và có thể dùng trong tiết giáo dục địa phương. Mục Học Tập có 30 câu hỏi trắc nghiệm phân theo chủ đề, 24 flashcard thuật ngữ S'tiêng và tài liệu học sinh có thể tải về. Giáo viên có thể chiếu bản đồ tương tác trực tiếp trong lớp, hoặc kết hợp nền tảng cùng tác giả XK Study (xkstudy.com) để tạo đề Word/PDF, trộn mã đề và tổ chức thi trực tuyến cho học sinh.",
+    link: { url: XK_STUDY_URL, label: 'Tạo đề & thi online tại XK Study (xkstudy.com)' }
   },
   {
     question: "Tôi muốn đóng góp tư liệu — cần chuẩn bị gì?",

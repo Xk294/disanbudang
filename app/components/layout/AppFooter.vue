@@ -138,7 +138,7 @@ const footerLinks: FooterColumn[] = [
       { to: '/study', label: 'Cổng Học Tập Số' },
       { to: '/explore/virtual-tour', label: 'Tour Ảo 360°' },
       { to: '/study?tab=quiz', label: 'Trắc Nghiệm Di Sản' },
-      { to: XK_STUDY_URL, label: 'XK Study — Thi Online Đa Môn', external: true },
+      { to: XK_STUDY_URL, label: 'XK Study — Tạo Đề & Thi Online', external: true },
     ],
   },
   {
