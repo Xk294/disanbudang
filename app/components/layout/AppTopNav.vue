@@ -107,6 +107,18 @@
             <span class="font-medium whitespace-nowrap">Đóng Góp</span>
           </NuxtLink>
 
+          <!-- Developer Support Trigger Button -->
+          <button
+            type="button"
+            class="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 2xl:px-3.5 rounded-full border border-gold-500/35 hover:border-gold-400 bg-gold-500/10 hover:bg-gold-500/20 text-gold-300 hover:text-gold-200 text-xs xl:text-sm font-medium tracking-wide transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500 cursor-pointer"
+            aria-label="Hỗ trợ duy trì website"
+            title="Hỗ trợ kỹ thuật nhà phát triển"
+            @click="openSupportModal"
+          >
+            <Icon name="mdi:coffee-outline" class="w-4 h-4 text-gold-400 shrink-0" />
+            <span class="hidden 2xl:inline font-medium whitespace-nowrap">Ủng Hộ</span>
+          </button>
+
           <!-- Map CTA Button (Gold highlighted pill, always prioritized) -->
           <NuxtLink
             to="/map"
@@ -298,7 +310,7 @@
           </div>
         </div>
 
-        <!-- Utility CTAs (AI Assistant + Search shortcut) -->
+        <!-- Utility CTAs (AI Assistant + Support Developer) -->
         <div class="pt-3 border-t border-charcoal-800/80 space-y-2">
           <button
             type="button"
@@ -308,6 +320,14 @@
             <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0" />
             <Icon name="mdi:sparkles" class="w-4 h-4 text-gold-400" />
             <span>AI Trợ Lý</span>
+          </button>
+          <button
+            type="button"
+            class="flex items-center justify-center gap-2 w-full text-xs sm:text-sm py-2.5 rounded-xl bg-gold-500/10 hover:bg-gold-500/20 border border-gold-500/35 text-gold-300 font-semibold tracking-wide transition-all cursor-pointer"
+            @click="isMobileOpen = false; openSupportModal()"
+          >
+            <Icon name="mdi:coffee-outline" class="w-4 h-4 text-gold-400" />
+            <span>Ủng Hộ Duy Trì Website</span>
           </button>
         </div>
       </div>
@@ -449,6 +469,7 @@ const route = useRoute()
 const isJourneyStarted = useState<boolean>('isJourneyStarted', () => false)
 
 const { user, isAdmin, signInWithGoogle, signOut, syncUserToDb } = useAuth()
+const { open: openSupportModal } = useSupportModal()
 const signingIn = ref(false)
 
 async function handleMobileSignIn() {

@@ -140,6 +140,12 @@ const navLinks = computed(() => [
     badge: pendingCount.value,
   },
   {
+    to: '/admin/supporters',
+    label: 'Bảng Tri Ân',
+    icon: 'mdi:seal-variant',
+    badge: 0,
+  },
+  {
     to: '/admin/ratings',
     label: 'Đánh Giá & Phản Hồi',
     icon: 'mdi:star-box-multiple',

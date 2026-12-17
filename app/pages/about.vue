@@ -559,6 +559,11 @@
           <SocialImpactDashboard />
         </div>
 
+        <!-- Technical Support QR + Thank-You Board -->
+        <div class="mb-20 -mx-4 sm:-mx-6 lg:-mx-8">
+          <SupportProjectSection />
+        </div>
+
         <!-- Roadmap timeline -->
         <div class="reveal">
           <div class="text-center mb-14">

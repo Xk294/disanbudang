@@ -30,6 +30,15 @@
             từ Biên Hòa, Sóc Bom Bo đến Chiến Khu Đ, núi Bà Rá và Chốt Chỉ Huy Tà Thiết.
           </p>
 
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/40 hover:border-gold-400 bg-gold-500/10 hover:bg-gold-500/20 text-gold-300 hover:text-gold-200 text-xs font-semibold transition-colors cursor-pointer"
+            @click="openSupportModal"
+          >
+            <Icon name="mdi:coffee-outline" class="w-4 h-4 text-gold-400" />
+            <span>Hỗ Trợ Duy Trì Website</span>
+          </button>
+
         </div>
 
         <!-- Navigation Columns -->
@@ -123,6 +132,7 @@ interface FooterColumn {
 }
 
 const currentYear = new Date().getFullYear()
+const { open: openSupportModal } = useSupportModal()
 const visitCount = useSiteVisitCount()
 const formattedVisitCount = computed(() => {
   if (visitCount.value === null) return null
@@ -148,6 +158,7 @@ const footerLinks: FooterColumn[] = [
       { to: '/journal', label: 'Nhật Ký Điền Dã' },
       { to: '/explore?tab=community', label: 'Ký Ức Cộng Đồng' },
       { to: '/about', label: 'Giới Thiệu Dự Án' },
+      { to: '/#dong-hanh', label: 'Bảng Tri Ân & Đồng Hành' },
       { to: '/contribute', label: 'Đóng Góp Tư Liệu' },
       { to: '/contact', label: 'Liên Hệ & Hợp Tác' },
     ],

@@ -18,6 +18,8 @@
     <NuxtLoadingIndicator color="#C7A664" :height="2" />
     <!-- Global Quiz Player -->
     <QuizPlayModal />
+    <!-- Global Technical Support QR Modal -->
+    <SupportDeveloperModal />
     <!-- Scroll To Top button -->
     <ScrollToTop />
     <!-- Global Zero-API Heritage Docent Chat -->

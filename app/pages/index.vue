@@ -1,4 +1,4 @@
-<template>
+  <template>
   <div class="homepage-root min-h-screen bg-[#0A0C10] text-ivory">
 
     <!-- ═══ SCROLL INTRO OVERLAY (Fullscreen — hiện 1 lần/session) ═══ -->
@@ -44,6 +44,9 @@
 
     <!-- ═══ NARRATIVE BEAT 4: MEMORY (Community Voices & Living Heritage) ═══ -->
     <CommunityStoriesSection />
+
+    <!-- ═══ SUPPORT & HALL OF THANKS (Technical Upkeep QR + Bảng Tri Ân) ═══ -->
+    <SupportProjectSection />
 
     <!-- ═══ NARRATIVE BEAT 5: FAQ (SEO + Quick Answers + Structured Schema) ═══ -->
     <FAQSection />
